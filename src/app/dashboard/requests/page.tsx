@@ -2,7 +2,16 @@
 
 import React, { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
-import { Search, Plus, Eye, XCircle, CreditCard } from "lucide-react";
+import {
+  Search,
+  Plus,
+  Eye,
+  XCircle,
+  CreditCard,
+  ArrowDownWideNarrow,
+  ArrowUpNarrowWide,
+  Filter,
+} from "lucide-react";
 import toast from "react-hot-toast";
 import { apiRequest } from "@/lib/api";
 import type { CollectionRequest, PaginationInfo } from "@/types";
@@ -134,8 +143,8 @@ export default function CustomerRequestsPage() {
 
       {/* Filters */}
       <Card className="p-4">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
-          <div className="relative sm:col-span-5">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="relative flex-1">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5a655e]" />
             <input
               type="text"
@@ -145,39 +154,61 @@ export default function CustomerRequestsPage() {
                 setPage(1);
               }}
               placeholder="Search by request number (e.g. REQ-2026-...)"
-              className="w-full rounded-xl border border-[#d8ddd7] bg-white py-2 pl-10 pr-3.5 text-sm text-[#161b18] placeholder:text-[#8c9790] focus:border-[#063b27] focus:outline-none"
+              className="w-full rounded-full border border-[#d8ddd7] bg-[#f7f8f5] py-2 pl-10 pr-4 text-sm text-[#161b18] placeholder:text-[#8c9790] transition focus:border-[#063b27] focus:bg-white focus:outline-none"
             />
           </div>
 
-          <div className="sm:col-span-4">
-            <select
-              value={status}
-              onChange={(e) => {
-                setStatus(e.target.value);
-                setPage(1);
-              }}
-              className="w-full rounded-xl border border-[#d8ddd7] bg-white px-3.5 py-2 text-sm text-[#161b18] focus:border-[#063b27] focus:outline-none"
-            >
-              {STATUS_OPTIONS.map((opt) => (
-                <option key={opt} value={opt}>
-                  {opt === "ALL" ? "All Statuses" : opt}
-                </option>
-              ))}
-            </select>
-          </div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="relative flex items-center">
+              <Filter className="pointer-events-none absolute left-3.5 h-3.5 w-3.5 text-[#5a655e]" />
+              <select
+                value={status}
+                onChange={(e) => {
+                  setStatus(e.target.value);
+                  setPage(1);
+                }}
+                className="appearance-none rounded-full border border-[#d8ddd7] bg-white py-2 pl-9 pr-8 text-xs font-medium text-[#161b18] transition hover:border-[#063b27]/50 focus:border-[#063b27] focus:outline-none cursor-pointer"
+              >
+                {STATUS_OPTIONS.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt === "ALL" ? "All Statuses" : opt.replaceAll("_", " ")}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          <div className="sm:col-span-3">
-            <select
-              value={sort}
-              onChange={(e) => {
-                setSort(e.target.value as "newest" | "oldest");
-                setPage(1);
-              }}
-              className="w-full rounded-xl border border-[#d8ddd7] bg-white px-3.5 py-2 text-sm text-[#161b18] focus:border-[#063b27] focus:outline-none"
-            >
-              <option value="newest">Newest First</option>
-              <option value="oldest">Oldest First</option>
-            </select>
+            <div className="inline-flex rounded-full border border-[#d8ddd7] bg-[#f4f6f2] p-0.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setSort("newest");
+                  setPage(1);
+                }}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                  sort === "newest"
+                    ? "bg-[#063b27] text-white shadow-xs"
+                    : "text-[#5a655e] hover:text-[#161b18]"
+                }`}
+              >
+                <ArrowDownWideNarrow className="h-3.5 w-3.5" />
+                Newest
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setSort("oldest");
+                  setPage(1);
+                }}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                  sort === "oldest"
+                    ? "bg-[#063b27] text-white shadow-xs"
+                    : "text-[#5a655e] hover:text-[#161b18]"
+                }`}
+              >
+                <ArrowUpNarrowWide className="h-3.5 w-3.5" />
+                Oldest
+              </button>
+            </div>
           </div>
         </div>
       </Card>
