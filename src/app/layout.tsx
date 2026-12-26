@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { Toaster } from "react-hot-toast";
+import { WasteAssistantWidget } from "@/components/ai/WasteAssistantWidget";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -30,6 +31,7 @@ export default function RootLayout({
     <html lang="en" className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-screen antialiased bg-[#f7f8f5] text-[#161b18]">
         {children}
+        <WasteAssistantWidget />
         <Toaster
           position="top-right"
           toastOptions={{
