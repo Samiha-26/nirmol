@@ -50,7 +50,7 @@ export function WasteAssistantWidget() {
     setLoading(true);
 
     try {
-      const history = updatedMessages.slice(-10, -1);
+      const history = updatedMessages.slice(1, -1).slice(-10);
       const data = await apiRequest<{ reply: string }>("/api/ai/chat", {
         method: "POST",
         auth: false,

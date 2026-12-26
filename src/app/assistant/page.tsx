@@ -48,7 +48,7 @@ export default function AssistantPage() {
     setLoading(true);
 
     try {
-      const history = updated.slice(-10, -1);
+      const history = updated.slice(1, -1).slice(-10);
       const data = await apiRequest<{ reply: string }>("/api/ai/chat", {
         method: "POST",
         auth: false,
