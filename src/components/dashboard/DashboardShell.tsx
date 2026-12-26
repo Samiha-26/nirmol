@@ -45,6 +45,7 @@ const ROLE_NAV: Record<UserRole, NavItem[]> = {
     { href: "/operator/dashboard", label: "Overview", icon: LayoutDashboard },
     { href: "/operator/requests", label: "Assigned Pickups", icon: Truck },
     { href: "/operator/recycling", label: "Sorting & Recycling", icon: Recycle },
+    { href: "/operator/profile", label: "Profile", icon: User },
   ],
   admin: [
     { href: "/admin/dashboard", label: "Overview", icon: LayoutDashboard },

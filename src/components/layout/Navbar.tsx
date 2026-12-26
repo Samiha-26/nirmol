@@ -145,7 +145,13 @@ export function Navbar() {
                       </span>
                     </div>
                     <Link
-                      href={role === "customer" ? "/dashboard/profile" : dashboardHref}
+                      href={
+                        role === "customer"
+                          ? "/dashboard/profile"
+                          : role === "operator"
+                            ? "/operator/profile"
+                            : dashboardHref
+                      }
                       onClick={() => setDropdownOpen(false)}
                       className="mt-1 flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-[#161b18] hover:bg-[#f7f8f5]"
                     >
