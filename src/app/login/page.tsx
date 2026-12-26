@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -22,7 +21,6 @@ const loginSchema = z.object({
 type LoginFormValues = z.infer<typeof loginSchema>;
 
 export default function LoginPage() {
-  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
@@ -56,8 +54,7 @@ export default function LoginPage() {
       ).toLowerCase();
 
       toast.success("Signed in successfully");
-      router.push(getDashboardPathByRole(role));
-      router.refresh();
+      window.location.assign(getDashboardPathByRole(role));
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to sign in");
     } finally {
