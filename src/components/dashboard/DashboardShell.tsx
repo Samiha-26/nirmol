@@ -18,6 +18,7 @@ import {
   Menu,
   X,
   ArrowLeft,
+  Sparkles,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { useSession, signOut } from "@/lib/auth-client";
@@ -39,6 +40,7 @@ const ROLE_NAV: Record<UserRole, NavItem[]> = {
     { href: "/dashboard/request-pickup", label: "Request Pickup", icon: PlusCircle },
     { href: "/dashboard/requests", label: "My Requests", icon: ClipboardList },
     { href: "/dashboard/payments", label: "Payment History", icon: CreditCard },
+    { href: "/assistant", label: "Recycling AI", icon: Sparkles },
     { href: "/dashboard/profile", label: "Profile", icon: User },
   ],
   operator: [
