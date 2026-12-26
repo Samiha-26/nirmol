@@ -1,6 +1,6 @@
 import { createAuthClient } from "better-auth/react";
 import { jwtClient, inferAdditionalFields } from "better-auth/client/plugins";
-import type { auth } from "./auth";
+import type { auth as AuthType } from "./auth";
 
 const resolveClientBaseURL = () => {
   if (typeof window !== "undefined") {
@@ -11,7 +11,7 @@ const resolveClientBaseURL = () => {
 
 export const authClient = createAuthClient({
   baseURL: resolveClientBaseURL(),
-  plugins: [jwtClient(), inferAdditionalFields<typeof auth>()],
+  plugins: [jwtClient(), inferAdditionalFields<AuthType>()],
 });
 
 export const { signIn, signUp, signOut, useSession, getSession, updateUser } = authClient;
