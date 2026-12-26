@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { Sparkles, X, Send, Loader2, Recycle } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { apiRequest } from "@/lib/api";
@@ -18,6 +19,7 @@ const QUICK_PROMPTS = [
 ];
 
 export function WasteAssistantWidget() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -66,6 +68,8 @@ export function WasteAssistantWidget() {
       setLoading(false);
     }
   };
+
+  if (pathname === "/assistant") return null;
 
   return (
     <div className="fixed bottom-5 right-5 z-50">

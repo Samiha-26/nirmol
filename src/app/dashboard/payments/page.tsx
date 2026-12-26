@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useCallback, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
-import { CreditCard, Eye, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { CreditCard, Eye, CheckCircle2, AlertCircle, Loader2, Printer } from "lucide-react";
 import toast from "react-hot-toast";
 import { apiRequest } from "@/lib/api";
 import type { PaymentRecord, PaginationInfo } from "@/types";
@@ -138,7 +138,7 @@ function PaymentsContent() {
           </h1>
         </div>
 
-        <div className="inline-flex rounded-full border border-[#d8ddd7] bg-white p-0.5">
+        <div className="inline-flex flex-wrap gap-0.5 rounded-2xl border border-[#d8ddd7] bg-white p-1 sm:rounded-full">
           {["ALL", "PAID", "PENDING", "FAILED", "CANCELLED"].map((opt) => (
             <button
               key={opt}
@@ -305,7 +305,15 @@ function PaymentsContent() {
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-2">
+            <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => window.print()}
+              >
+                <Printer className="h-3.5 w-3.5" />
+                Print Receipt
+              </Button>
               {typeof selectedPayment.requestId === "string" && (
                 <Link href={`/dashboard/requests/${selectedPayment.requestId}`}>
                   <Button variant="secondary" size="sm">
